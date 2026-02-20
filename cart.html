@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | Mary Blossom</title>
+    <meta name="description" content="Complete your Mary Blossom purchase — secure checkout for curated luxury decor, furniture, and academy enrollments.">
+    <meta property="og:title" content="Checkout | Mary Blossom">
+    <meta property="og:description" content="Secure checkout for your Mary Blossom acquisitions.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maryblossom.netlify.app/cart.html">
+    <link rel="canonical" href="https://maryblossom.netlify.app/cart.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* Cart Layout */
+        .cart-container { display: grid; grid-template-columns: 1.5fr 1fr; gap: 6rem; padding: 8rem 10%; max-width: 1500px; margin: 0 auto; }
+        .cart-header { margin-bottom: 4rem; border-bottom: 1px solid rgba(212,175,55,0.3); padding-bottom: 1.5rem; }
+        .cart-header h1 { font-size: 3.5rem; letter-spacing: -1px; }
+
+        /* Cart Items */
+        .cart-item { display: grid; grid-template-columns: 140px 1fr auto; gap: 3rem; align-items: center; padding: 2.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .cart-item img { width: 100%; height: 140px; object-fit: cover; border: 1px solid rgba(255,255,255,0.1); filter: contrast(1.1) brightness(0.9); }
+        .item-details h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .item-details p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem; font-weight: 200; text-transform: uppercase; letter-spacing: 1px; }
+        .qty-selector { display: flex; align-items: center; gap: 1rem; border: 1px solid rgba(255,255,255,0.2); padding: 0.5rem 1.5rem; width: fit-content; font-size: 0.85rem; }
+        .qty-btn { background: none; border: none; cursor: pointer; color: white; font-size: 1rem; padding: 0.2rem 0.4rem; }
+        .qty-btn:hover { color: var(--gold); }
+        .qty-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        .item-price { font-size: 1.8rem; color: var(--gold); font-family: var(--font-serif); }
+        .remove-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.8rem; transition: color 0.3s; }
+        .remove-btn:hover { color: #ff4444; }
+        .remove-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+        /* Empty Cart */
+        .empty-cart { text-align: center; padding: 4rem 0; }
+        .empty-cart h2 { font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--text-muted); }
+        .empty-cart p { color: var(--text-muted); font-weight: 200; margin-bottom: 3rem; }
+
+        /* Checkout Panel */
+        .checkout-panel { background: var(--bg-panel); padding: 4rem; border: 1px solid rgba(255,255,255,0.05); height: fit-content; box-shadow: 0 30px 60px rgba(0,0,0,0.5); position: relative; }
+        .checkout-panel::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--gold); }
+        .checkout-panel h2 { font-size: 2.5rem; margin-bottom: 3rem; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted); font-weight: 200; text-transform: uppercase; letter-spacing: 1px; }
+        .summary-total { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 2rem; color: var(--gold); font-family: var(--font-serif); }
+
+        /* Payment Methods */
+        .payment-methods { margin-top: 4rem; }
+        .payment-methods h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.3em; margin-bottom: 2rem; color: var(--gold); }
+        .method-tabs { display: flex; gap: 1rem; margin-bottom: 3rem; }
+        .method-tab { flex: 1; padding: 1.2rem; text-align: center; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: 0.4s; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; background: none; color: var(--text-main); }
+        .method-tab.active { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.05); }
+        .method-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        .btn-pay { width: 100%; padding: 1.2rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; border: none; cursor: pointer; transition: 0.4s; margin-top: 2rem; display: flex; justify-content: center; align-items: center; gap: 1rem; }
+        .btn-gold { background: var(--gold); color: black; }
+        .btn-gold:hover { background: white; box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+        .btn-gold:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+        .btn-gpay { background: white; color: black; font-size: 1rem; letter-spacing: 0; border-radius: 4px; }
+        .btn-gpay:hover { background: #e0e0e0; }
+        .btn-opay { background: #00B578; color: white; border-radius: 4px; }
+        .btn-opay:hover { background: #009966; }
+        .payment-section { display: none; }
+        .payment-section.active { display: block; animation: fadeIn 0.5s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Success Screen */
+        .success-overlay { position: fixed; inset: 0; background: rgba(5,5,5,0.98); backdrop-filter: blur(10px); z-index: 3000; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; opacity: 0; pointer-events: none; transition: 0.8s ease; }
+        .success-overlay.active { opacity: 1; pointer-events: all; }
+        .success-overlay h2 { font-size: 4rem; margin-bottom: 1.5rem; color: var(--gold); }
+        .success-overlay p { font-size: 1rem; color: var(--text-muted); margin-bottom: 3rem; font-weight: 200; max-width: 500px; line-height: 1.8; }
+
+        @media (max-width: 1024px) {
+            .cart-container { grid-template-columns: 1fr; gap: 4rem; }
+        }
+        @media (max-width: 768px) {
+            .cart-container { padding: 6rem 5%; }
+            .cart-header h1 { font-size: 2.5rem; }
+            .cart-item { grid-template-columns: 100px 1fr; gap: 1.5rem; }
+            .cart-item img { height: 100px; }
+            .item-price { grid-column: 1 / -1; font-size: 1.4rem; }
+            .method-tabs { flex-direction: column; }
+            .checkout-panel { padding: 2.5rem; }
+        }
+        @media (max-width: 480px) {
+            .cart-header h1 { font-size: 2rem; }
+            .summary-total { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+    <div class="page-transition" id="pageTransition"></div>
+
+    <nav id="navbar" aria-label="Main navigation" style="background: rgba(5,5,5,0.9); border-bottom: 1px solid rgba(212,175,55,0.2);">
+        <a href="index.html" class="logo">M.B.</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">The Studio</a></li>
+            <li><a href="works.html">Works</a></li>
+            <li><a href="store.html">Collection</a></li>
+            <li><a href="academy.html">Academy</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <div class="cart-container reveal">
+            <div class="cart-items-wrapper">
+                <div class="cart-header">
+                    <h1>Private Invoice</h1>
+                </div>
+                <div id="cartItemsList">
+                    <!-- Dynamically rendered -->
+                </div>
+            </div>
+
+            <div class="checkout-panel" id="checkoutPanel">
+                <h2>Order Summary</h2>
+                <div class="summary-row"><span>Subtotal</span> <span id="subtotalDisplay">$0.00</span></div>
+                <div class="summary-row"><span>Logistics</span> <span>Calculated at next step</span></div>
+                <div class="summary-row"><span>Taxes</span> <span>$0.00</span></div>
+                <div class="summary-total"><span>Total</span> <span id="totalDisplay">$0.00</span></div>
+
+                <div class="payment-methods">
+                    <h3>Select Payment Method</h3>
+                    <div class="method-tabs" role="tablist">
+                        <button class="method-tab active" data-target="card-form" role="tab" aria-selected="true" aria-controls="card-form">Credit Card</button>
+                        <button class="method-tab" data-target="gpay-form" role="tab" aria-selected="false" aria-controls="gpay-form">Google Pay</button>
+                        <button class="method-tab" data-target="opay-form" role="tab" aria-selected="false" aria-controls="opay-form">OPay</button>
+                    </div>
+
+                    <div id="card-form" class="payment-section active" role="tabpanel">
+                        <div class="form-group">
+                            <label for="card-name">Name on Card</label>
+                            <input type="text" id="card-name" name="card-name" placeholder="e.g. Mary Blossom" autocomplete="cc-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" name="card-number" placeholder="0000 0000 0000 0000" autocomplete="cc-number">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="card-expiry">Expiry (MM/YY)</label>
+                                <input type="text" id="card-expiry" name="card-expiry" placeholder="MM/YY" autocomplete="cc-exp">
+                            </div>
+                            <div class="form-group">
+                                <label for="card-cvv">CVV</label>
+                                <input type="text" id="card-cvv" name="card-cvv" placeholder="123" autocomplete="cc-csc">
+                            </div>
+                        </div>
+                        <button class="btn-pay btn-gold mock-pay-btn">Authorize Payment</button>
+                    </div>
+
+                    <div id="gpay-form" class="payment-section" role="tabpanel">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem; text-align: center; font-weight: 200;">Encrypted, high-speed checkout provided by Google.</p>
+                        <button class="btn-pay btn-gpay mock-pay-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="black" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 15.907 0 12.48 0 5.867 0 .307 5.373.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+                            Pay
+                        </button>
+                    </div>
+
+                    <div id="opay-form" class="payment-section" role="tabpanel">
+                        <div class="form-group">
+                            <label for="opay-number">OPay Registered Number</label>
+                            <input type="tel" id="opay-number" name="opay-number" placeholder="+234 ..." autocomplete="tel">
+                        </div>
+                        <button class="btn-pay btn-opay mock-pay-btn">Pay with OPay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="success-overlay" id="successScreen" role="dialog" aria-modal="true" aria-label="Payment success">
+        <h2>Transaction Authorized</h2>
+        <p>Your acquisition is complete. A digital receipt and further concierge instructions have been dispatched to your private email.</p>
+        <a href="index.html" class="btn-primary">Return to Directory</a>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        // Render cart items dynamically
+        function renderCart() {
+            var items = CartManager.getItems();
+            var listEl = document.getElementById('cartItemsList');
+            var subtotalEl = document.getElementById('subtotalDisplay');
+            var totalEl = document.getElementById('totalDisplay');
+
+            if (items.length === 0) {
+                listEl.innerHTML = '<div class="empty-cart"><h2>Your Cart is Empty</h2><p>Explore our curated collection or academy to add items.</p><a href="store.html" class="btn-primary">Browse Collection</a></div>';
+                subtotalEl.textContent = '$0.00';
+                totalEl.textContent = '$0.00';
+                return;
+            }
+
+            var html = '';
+            items.forEach(function(item) {
+                html += '<div class="cart-item" data-id="' + item.id + '">';
+                html += '<img src="' + item.image + '" alt="' + item.name + '" loading="lazy">';
+                html += '<div class="item-details">';
+                html += '<h3>' + item.name + '</h3>';
+                html += '<p>' + (item.category || 'Item') + '</p>';
+                html += '<div class="qty-selector">';
+                html += '<button class="qty-btn qty-decrease" aria-label="Decrease quantity of ' + item.name + '">-</button>';
+                html += '<span aria-live="polite">' + item.qty + '</span>';
+                html += '<button class="qty-btn qty-increase" aria-label="Increase quantity of ' + item.name + '">+</button>';
+                html += '</div>';
+                html += '<button class="remove-btn" aria-label="Remove ' + item.name + ' from cart">Remove</button>';
+                html += '</div>';
+                html += '<div class="item-price">$' + (item.price * item.qty).toFixed(2) + '</div>';
+                html += '</div>';
+            });
+            listEl.innerHTML = html;
+
+            var subtotal = CartManager.getSubtotal();
+            subtotalEl.textContent = '$' + subtotal.toFixed(2);
+            totalEl.textContent = '$' + subtotal.toFixed(2);
+
+            // Attach event listeners
+            listEl.querySelectorAll('.qty-decrease').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var id = this.closest('.cart-item').getAttribute('data-id');
+                    CartManager.updateQty(id, -1);
+                    renderCart();
+                });
+            });
+            listEl.querySelectorAll('.qty-increase').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var id = this.closest('.cart-item').getAttribute('data-id');
+                    CartManager.updateQty(id, 1);
+                    renderCart();
+                });
+            });
+            listEl.querySelectorAll('.remove-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var id = this.closest('.cart-item').getAttribute('data-id');
+                    CartManager.removeItem(id);
+                    renderCart();
+                });
+            });
+        }
+
+        renderCart();
+
+        // Payment Tabs
+        var tabs = document.querySelectorAll('.method-tab');
+        var sections = document.querySelectorAll('.payment-section');
+        tabs.forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                tabs.forEach(function(t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+                sections.forEach(function(s) { s.classList.remove('active'); });
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+                document.getElementById(tab.getAttribute('data-target')).classList.add('active');
+            });
+        });
+
+        // Mock Payment
+        var payBtns = document.querySelectorAll('.mock-pay-btn');
+        var successScreen = document.getElementById('successScreen');
+        payBtns.forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (CartManager.getCount() === 0) return;
+                var originalText = btn.innerHTML;
+                btn.innerHTML = 'Authenticating...';
+                setTimeout(function() {
+                    successScreen.classList.add('active');
+                    CartManager.clear();
+                }, 2500);
+            });
+        });
+    </script>
+</body>
+</html>

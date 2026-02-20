@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selected Works | Mary Blossom</title>
+    <meta name="description" content="Explore Mary Blossom's portfolio of prestigious architectural commissions and bespoke interior transformations across the globe.">
+    <meta property="og:title" content="Selected Works | Mary Blossom">
+    <meta property="og:description" content="A curated exhibition of our most prestigious interior design commissions.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maryblossom.netlify.app/works.html">
+    <link rel="canonical" href="https://maryblossom.netlify.app/works.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* Portfolio Header */
+        .portfolio-header { padding: 14rem 10% 6rem; text-align: center; position: relative; }
+        .portfolio-header h1 { font-size: 5rem; letter-spacing: -1px; margin-bottom: 1.5rem; }
+
+        /* Portfolio Grid */
+        .portfolio-grid { padding: 0 5% 8rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .project-card:nth-child(3n) { grid-column: 1 / -1; }
+        .project-card:nth-child(3n) .project-image { height: 700px; }
+        .project-card { position: relative; overflow: hidden; cursor: pointer; border: 1px solid rgba(255,255,255,0.05); }
+        .project-image { width: 100%; height: 500px; object-fit: cover; transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1); filter: contrast(1.1) brightness(0.8); }
+        .project-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,5,5,0.9) 0%, transparent 60%); opacity: 0; transition: opacity 0.6s ease; display: flex; flex-direction: column; justify-content: flex-end; padding: 3rem; }
+        .project-card:hover .project-image { transform: scale(1.05); filter: contrast(1.1) brightness(1); }
+        .project-card:hover .project-overlay { opacity: 1; }
+        .project-info { transform: translateY(20px); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .project-card:hover .project-info { transform: translateY(0); }
+        .project-title { font-size: 2.5rem; color: white; margin-bottom: 0.5rem; }
+        .project-location { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+
+        @media (max-width: 1024px) {
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .project-card:nth-child(3n) .project-image { height: 500px; }
+        }
+        @media (max-width: 768px) {
+            .portfolio-header { padding: 10rem 5% 4rem; }
+            .portfolio-header h1 { font-size: 3rem; }
+            .project-image { height: 350px; }
+            .project-card:nth-child(3n) .project-image { height: 400px; }
+            .project-title { font-size: 1.8rem; }
+        }
+        @media (max-width: 480px) {
+            .portfolio-header h1 { font-size: 2.5rem; }
+            .project-image { height: 280px; }
+            .project-card:nth-child(3n) .project-image { height: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+    <div class="page-transition" id="pageTransition"></div>
+
+    <nav id="navbar" aria-label="Main navigation">
+        <a href="index.html" class="logo">M.B.</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">The Studio</a></li>
+            <li><a href="works.html" aria-current="page">Works</a></li>
+            <li><a href="store.html">Collection</a></li>
+            <li><a href="academy.html">Academy</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                <div class="cart-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count" id="cartBadge">0</span>
+                </div>
+            </a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <header class="portfolio-header reveal">
+            <p class="section-label">The Archives</p>
+            <h1>Selected Works</h1>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-weight: 200;">A curated exhibition of our most prestigious architectural commissions and bespoke interior transformations across the globe.</p>
+        </header>
+
+        <section class="portfolio-grid" aria-label="Portfolio projects">
+            <div class="project-card reveal delay-1">
+                <img src="7.jpeg" class="project-image" alt="The Sterling Estate — elegant living room with warm wooden tones and luxury furnishings in Ibadan" loading="lazy">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <p class="project-location">Ibadan, Nigeria</p>
+                        <h2 class="project-title">The Sterling Estate</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-2">
+                <img src="14.jpeg" class="project-image" alt="Safe House — modern penthouse interior with contemporary design elements in Ibadan" loading="lazy">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <p class="project-location">Ibadan, Nigeria</p>
+                        <h2 class="project-title">Safe House</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-1">
+                <img src="10.jpeg" class="project-image" alt="The Sweet — luxurious lounge space with gold accents and ambient lighting in Ibadan" loading="lazy">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <p class="project-location">Ibadan, Nigeria</p>
+                        <h2 class="project-title">The Sweet</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-1">
+                <img src="5.jpeg" class="project-image" alt="Knightsbridge Townhouse — modern kitchen with sleek cabinetry and marble countertops in Ibadan" loading="lazy">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <p class="project-location">Ibadan, Nigeria</p>
+                        <h2 class="project-title">Knightsbridge Townhouse</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-2">
+                <img src="1.jpeg" class="project-image" alt="The Mayfair Commission — minimalist interior space with clean lines and neutral palette in Ibadan" loading="lazy">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <p class="project-location">Ibadan, Nigeria</p>
+                        <h2 class="project-title">The Mayfair Commission</h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="reveal">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>Mary Blossom</h2>
+                <p>Defining the global standard for ultra-luxury interior architecture and design.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Sitemap</h4>
+                <ul>
+                    <li><a href="index.html">The Firm</a></li>
+                    <li><a href="works.html">Works</a></li>
+                    <li><a href="store.html">Curated Collection</a></li>
+                    <li><a href="academy.html">The Academy</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Private Clients</h4>
+                <ul>
+                    <li><a href="#">Client Portal</a></li>
+                    <li><a href="#">Press &amp; Media</a></li>
+                    <li><a href="#">Privacy Protocol</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>MB Interior Design</h4>
+                <p>21 Kitoyi St, Oluyole, Ibadan 200273, Oyo<br>Ibadan</p>
+                <p style="margin-top: 1.5rem; color: var(--gold);">0816 634 1655<br>concierge@maryblossom.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mary Blossom Architecture. All rights reserved.</p>
+            <p>Excellence Compromises Nothing.</p>
+        </div>
+    </footer>
+
+    <script src="shared.js"></script>
+</body>
+</html>

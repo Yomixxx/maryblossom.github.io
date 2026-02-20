@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mary Blossom | Ultra-Luxury Interior Design</title>
+    <meta name="description" content="Mary Blossom Interior Design — bespoke interior architecture and luxury design for private estates, commercial prestige, and global sourcing. Based in Ibadan, Nigeria.">
+    <meta property="og:title" content="Mary Blossom | Ultra-Luxury Interior Design">
+    <meta property="og:description" content="Elevating spaces into cinematic masterpieces. Bespoke interior architecture for the world's most discerning clientele.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maryblossom.netlify.app/">
+    <link rel="canonical" href="https://maryblossom.netlify.app/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "InteriorDesignBusiness",
+        "name": "Mary Blossom Interior Design",
+        "description": "Bespoke interior architecture and luxury design for private estates, commercial prestige, and global sourcing.",
+        "url": "https://maryblossom.netlify.app",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "21 Kitoyi St, Oluyole",
+            "addressLocality": "Ibadan",
+            "addressRegion": "Oyo",
+            "postalCode": "200273",
+            "addressCountry": "NG"
+        },
+        "telephone": "+2348166341655",
+        "email": "concierge@maryblossom.com",
+        "founder": {
+            "@type": "Person",
+            "name": "Mary Blossom Adedolapo",
+            "jobTitle": "Principal Designer & Creative Director"
+        },
+        "sameAs": []
+    }
+    </script>
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* Hero */
+        .hero { height: 100vh; overflow: hidden; display: flex; align-items: center; padding: 0 10%; position: relative; }
+        .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&q=80&w=2000'); background-size: cover; background-position: center; z-index: 0; animation: kenBurns 25s ease-in-out infinite alternate; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(5,5,5,0.9) 0%, rgba(5,5,5,0.4) 50%, rgba(5,5,5,0.8) 100%); z-index: 1; }
+        .hero-content { position: relative; color: white; max-width: 800px; z-index: 2; }
+        .hero-content h1 { font-size: 6.5rem; line-height: 1; margin: 1.5rem 0; color: white; letter-spacing: -2px; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .subtitle { letter-spacing: 0.4em; text-transform: uppercase; font-size: 0.75rem; color: var(--gold); font-weight: 500; display: flex; align-items: center; gap: 15px; }
+        .subtitle::before { content: ''; width: 40px; height: 1px; background: var(--gold); display: inline-block; }
+        .description { font-size: 1.2rem; margin-bottom: 3rem; line-height: 1.9; color: #CCCCCC; font-weight: 200; max-width: 600px; }
+
+        /* Founder */
+        .about-section { background: var(--bg-deep); }
+        .founder-container { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+        .founder-text h2 { font-size: 4rem; margin-bottom: 0.5rem; line-height: 1.1; letter-spacing: -1px; color: white; }
+        .founder-subtitle { font-size: 1.2rem; font-weight: 300; color: var(--gold); margin-bottom: 3rem; font-family: var(--font-serif); font-style: italic; letter-spacing: 1px; }
+        .founder-text p { margin-bottom: 1.5rem; font-size: 1.05rem; color: var(--text-muted); font-weight: 200; }
+        .founder-image { position: relative; padding: 20px; }
+        .founder-image::before { content: ''; position: absolute; top: 0; right: 0; bottom: 40px; left: 40px; border: 1px solid rgba(212, 175, 55, 0.3); z-index: 0; }
+        .founder-image img { width: 100%; height: 750px; object-fit: cover; position: relative; z-index: 1; filter: contrast(1.1) brightness(0.9); transition: 0.8s ease; }
+        .founder-image:hover img { filter: contrast(1.1) brightness(1.1); transform: scale(1.02); }
+
+        /* Services */
+        .services-snippet { background-color: var(--bg-panel); position: relative; }
+        .services-snippet::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.3; }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; margin-bottom: 4rem; }
+        .service-card { background: var(--bg-deep); padding: 4rem 3rem; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid rgba(255,255,255,0.05); position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: left; }
+        .service-card:hover { transform: translateY(-15px); border-color: rgba(212, 175, 55, 0.2); box-shadow: 0 20px 40px rgba(0,0,0,0.8); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card h3 { margin-bottom: 1.5rem; font-size: 2rem; color: white; }
+        .service-card p { font-size: 0.95rem; color: var(--text-muted); font-weight: 200; line-height: 1.8; }
+        .center-btn { text-align: center; margin-top: 5rem; }
+
+        /* Consultation Modal */
+        .consultation-modal { background: var(--bg-panel); border: 1px solid rgba(212,175,55,0.3); width: 90%; max-width: 650px; padding: 4rem; position: relative; transform: scale(0.95); transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 30px 60px rgba(0,0,0,1); }
+        .modal-overlay.active .consultation-modal { transform: scale(1); }
+
+        /* Form success message */
+        .form-success { display: none; text-align: center; padding: 2rem 0; }
+        .form-success h3 { color: var(--gold); font-size: 2rem; margin-bottom: 1rem; }
+        .form-success p { color: var(--text-muted); font-weight: 200; }
+
+        @media (max-width: 1024px) {
+            .hero-content h1 { font-size: 4rem; }
+            .founder-container { grid-template-columns: 1fr; gap: 4rem; }
+            .founder-image img { height: 600px; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hero { padding: 0 5%; }
+            .hero-content h1 { font-size: 3rem; }
+            .founder-text h2 { font-size: 2.8rem; }
+            .founder-image img { height: 450px; }
+        }
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .founder-text h2 { font-size: 2.2rem; }
+            .founder-image img { height: 350px; }
+            .service-card { padding: 3rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+    <div class="page-transition" id="pageTransition"></div>
+
+    <nav id="navbar" aria-label="Main navigation">
+        <a href="index.html" class="logo">M.B.</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="index.html#about">The Studio</a></li>
+            <li><a href="works.html">Works</a></li>
+            <li><a href="store.html">Collection</a></li>
+            <li><a href="academy.html">Academy</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                <div class="cart-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count" id="cartBadge">0</span>
+                </div>
+            </a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <section id="home" class="hero">
+            <div class="hero-bg" role="img" aria-label="Luxury interior living room with warm lighting"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content reveal">
+                <p class="subtitle">Bespoke Interior Architecture</p>
+                <h1>Excellence In Every Detail.</h1>
+                <p class="description">Elevating spaces into cinematic masterpieces. We fuse timeless opulence with architectural precision for the world's most discerning clientele.</p>
+                <a href="#services" class="btn-primary">Discover the Vision</a>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="founder-container">
+                <div class="founder-text reveal-left">
+                    <p class="section-label" style="justify-content: flex-start; margin-left: 0;">The Visionary</p>
+                    <h2>Mary Blossom Adedolapo</h2>
+                    <p class="founder-subtitle">Principal Designer &amp; Creative Director</p>
+                    <p>Catering to global royalty and elite clientele, Mary Blossom Adedolapo is synonymous with unparalleled luxury and architectural majesty.</p>
+                    <p>Her approach transcends traditional design—it is about crafting a legacy. Sourcing the rarest materials from across the globe, she creates environments that are uncompromisingly bold, yet draped in sophisticated elegance.</p>
+                </div>
+                <div class="founder-image reveal-right">
+                    <img src="mary-blossom.jpeg" alt="Mary Blossom Adedolapo, principal designer and creative director, in a professional portrait" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services-snippet">
+            <div class="section-header reveal">
+                <p class="section-label">Our Purview</p>
+                <h2>Bespoke Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal delay-1">
+                    <h3>Private Estates</h3>
+                    <p>From Dubai penthouses to Beverly Hills manors, we deliver turnkey residential masterpieces engineered for the highest standard of living.</p>
+                </div>
+                <div class="service-card reveal delay-2">
+                    <h3>Commercial Prestige</h3>
+                    <p>Designing exclusive VIP lounges, boutique luxury hotels, and high-stakes corporate headquarters that command absolute authority.</p>
+                </div>
+                <div class="service-card reveal delay-3">
+                    <h3>Global Sourcing</h3>
+                    <p>Procurement of rare antiquities, custom-commissioned furniture, and fine art curations specifically tailored to your portfolio.</p>
+                </div>
+            </div>
+            <div class="center-btn reveal delay-3">
+                <button id="openConsultation" class="btn-secondary">Request a Consultation</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="reveal">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>Mary Blossom</h2>
+                <p>Defining the global standard for ultra-luxury interior architecture and design.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Sitemap</h4>
+                <ul>
+                    <li><a href="index.html">The Firm</a></li>
+                    <li><a href="works.html">Works</a></li>
+                    <li><a href="store.html">Curated Collection</a></li>
+                    <li><a href="academy.html">The Academy</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Private Clients</h4>
+                <ul>
+                    <li><a href="#">Client Portal</a></li>
+                    <li><a href="#">Press &amp; Media</a></li>
+                    <li><a href="#">Privacy Protocol</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>MB Interior Design</h4>
+                <p>21 Kitoyi St, Oluyole, Ibadan 200273, Oyo<br>Ibadan</p>
+                <p style="margin-top: 1.5rem; color: var(--gold);">0816 634 1655<br>concierge@maryblossom.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mary Blossom Architecture. All rights reserved.</p>
+            <p>Excellence Compromises Nothing.</p>
+        </div>
+    </footer>
+
+    <!-- Consultation Modal -->
+    <div class="modal-overlay" id="consultationModal" role="dialog" aria-modal="true" aria-label="Request a consultation">
+        <div class="consultation-modal">
+            <button class="close-btn" id="closeConsultation" aria-label="Close dialog">&times;</button>
+            <div class="section-label" style="justify-content: center; margin-left: 0;">Private Inquiry</div>
+            <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 2.5rem;">Request a Consultation</h2>
+
+            <form name="consultation" method="POST" data-netlify="true" id="consultationForm">
+                <input type="hidden" name="form-name" value="consultation">
+                <div class="form-group">
+                    <label for="full-name">Full Legal Name</label>
+                    <input type="text" id="full-name" name="full-name" required placeholder="e.g. Mary Blossom" autocomplete="name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">VIP Contact Email</label>
+                        <input type="email" id="email" name="email" required placeholder="name@domain.com" autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Private Phone Line</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+1 (000) 000-0000" autocomplete="tel">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="project-scope">Project Scope &amp; Location</label>
+                    <input type="text" id="project-scope" name="project-scope" required placeholder="e.g. Penthouse Renovation, Dubai">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem; background: var(--gold); color: black;">Submit Private Inquiry</button>
+            </form>
+            <div class="form-success" id="formSuccess">
+                <h3>Inquiry Received</h3>
+                <p>Your request has been securely transmitted. Our concierge will contact you shortly.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        // Consultation Modal
+        var consultModal = document.getElementById('consultationModal');
+        document.getElementById('openConsultation').addEventListener('click', function() {
+            consultModal.classList.add('active');
+            trapFocus(consultModal);
+            document.querySelector('.close-btn').focus();
+        });
+        document.getElementById('closeConsultation').addEventListener('click', function() {
+            consultModal.classList.remove('active');
+        });
+
+        // Netlify Form submission with JS
+        var form = document.getElementById('consultationForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var formData = new FormData(form);
+            fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(formData).toString()
+            }).then(function() {
+                form.style.display = 'none';
+                document.getElementById('formSuccess').style.display = 'block';
+                setTimeout(function() {
+                    consultModal.classList.remove('active');
+                    form.reset();
+                    form.style.display = 'block';
+                    document.getElementById('formSuccess').style.display = 'none';
+                }, 3000);
+            }).catch(function() {
+                form.style.display = 'none';
+                document.getElementById('formSuccess').style.display = 'block';
+                setTimeout(function() {
+                    consultModal.classList.remove('active');
+                    form.reset();
+                    form.style.display = 'block';
+                    document.getElementById('formSuccess').style.display = 'none';
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>

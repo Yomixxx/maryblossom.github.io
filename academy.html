@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy | Mary Blossom</title>
+    <meta name="description" content="Enroll in Mary Blossom Academy masterclasses — learn the art of luxury interior architecture, spatial planning, and elite design principles.">
+    <meta property="og:title" content="The Academy | Mary Blossom">
+    <meta property="og:description" content="Masterclass courses in luxury interior architecture and design from Mary Blossom Academy.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maryblossom.netlify.app/academy.html">
+    <link rel="canonical" href="https://maryblossom.netlify.app/academy.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* Hero */
+        .academy-hero { height: 70vh; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative; text-align: center; }
+        .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=2000'); background-size: cover; background-position: center; z-index: 0; animation: kenBurns 30s ease-in-out infinite alternate; filter: grayscale(50%); }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.4) 100%); z-index: 1; }
+        .hero-content { position: relative; z-index: 2; padding-top: 5rem; }
+        .hero-content h1 { font-size: 5.5rem; letter-spacing: -2px; text-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+
+        /* Courses */
+        .academy-section { padding: 8rem 10%; background: var(--bg-deep); }
+        .course-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4rem; }
+        .course-card { background: var(--bg-panel); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid rgba(255,255,255,0.05); position: relative; }
+        .course-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: left; z-index: 10; }
+        .course-card:hover { transform: translateY(-10px); border-color: rgba(212, 175, 55, 0.2); box-shadow: 0 20px 40px rgba(0,0,0,0.8); }
+        .course-card:hover::before { transform: scaleX(1); }
+        .course-img { height: 350px; width: 100%; object-fit: cover; filter: contrast(1.1) brightness(0.9); transition: 0.8s ease; }
+        .course-card:hover .course-img { filter: contrast(1.1) brightness(1.1); }
+        .course-content { padding: 3rem; }
+        .course-content h3 { font-size: 2rem; margin-bottom: 1rem; }
+        .course-content p { color: var(--text-muted); font-size: 0.95rem; font-weight: 200; line-height: 1.8; }
+        .course-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; margin-top: 2rem; }
+        .price { font-size: 1.5rem; font-family: var(--font-serif); color: var(--gold); }
+        .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 0.8rem 1.8rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; transition: 0.4s; cursor: pointer; }
+        .btn-outline:hover { background: var(--gold); color: black; box-shadow: 0 0 15px var(--gold-glow); }
+        .btn-outline:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+        /* Course Modal */
+        .course-modal { background: var(--bg-panel); border: 1px solid rgba(212,175,55,0.3); width: 90%; max-width: 1000px; max-height: 90vh; overflow-y: auto; padding: 4rem; display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; position: relative; transform: scale(0.95); transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 30px 60px rgba(0,0,0,1); }
+        .modal-overlay.active .course-modal { transform: scale(1); }
+        .course-detail-left h2 { font-size: 3rem; margin-bottom: 2rem; letter-spacing: -1px; }
+        .syllabus h3 { margin-bottom: 1.5rem; font-size: 1.8rem; color: var(--gold); }
+        .syllabus ul { list-style: none; }
+        .syllabus li { padding: 1.2rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 1.5rem; font-weight: 200; font-size: 0.95rem; }
+        .syllabus-num { border: 1px solid var(--gold); color: var(--gold); width: 30px; height: 30px; display: flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 0.7rem; font-weight: 400; flex-shrink: 0; }
+        .course-detail-right { background: var(--bg-deep); padding: 3rem; border: 1px solid rgba(255,255,255,0.05); height: fit-content; }
+        .course-detail-right .price { font-size: 2.5rem; margin-bottom: 2rem; display: block; }
+        .course-detail-right p { font-size: 0.85rem; font-weight: 200; margin-bottom: 1rem; color: var(--text-muted); display: flex; gap: 10px; }
+        .course-detail-right p span { color: var(--gold); }
+        .btn-add-course { width: 100%; background: var(--gold); color: black; border: none; padding: 1.2rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; cursor: pointer; transition: 0.4s; margin-top: 2rem; font-weight: 500; }
+        .btn-add-course:hover { background: white; box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+        .btn-add-course:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+        @media (max-width: 1024px) {
+            .course-grid { grid-template-columns: 1fr; }
+            .course-modal { grid-template-columns: 1fr; gap: 2rem; }
+        }
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .academy-section { padding: 6rem 5%; }
+            .course-img { height: 250px; }
+            .course-content h3 { font-size: 1.5rem; }
+            .course-modal { padding: 2rem; }
+            .course-detail-left h2 { font-size: 2rem; }
+        }
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .course-content { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+    <div class="page-transition" id="pageTransition"></div>
+
+    <nav id="navbar" aria-label="Main navigation">
+        <a href="index.html" class="logo">M.B.</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">The Studio</a></li>
+            <li><a href="works.html">Works</a></li>
+            <li><a href="store.html">Collection</a></li>
+            <li><a href="academy.html" aria-current="page">Academy</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                <div class="cart-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count" id="cartBadge">0</span>
+                </div>
+            </a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <div class="academy-hero">
+            <div class="hero-bg" role="img" aria-label="Luxurious interior design study space"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content reveal">
+                <p class="section-label" style="color: white;">The Masterclass</p>
+                <h1>The Art of Interior Architecture</h1>
+            </div>
+        </div>
+
+        <section class="academy-section">
+            <div class="section-header reveal">
+                <h2>Select Your Curriculum</h2>
+            </div>
+            <div class="course-grid">
+                <div class="course-card reveal delay-1">
+                    <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&q=80&w=600" class="course-img" alt="Bright architectural workspace with drafting tools and design materials" loading="lazy">
+                    <div class="course-content">
+                        <h3>Foundations of Design</h3>
+                        <p>Master the architectural fundamentals of spatial planning, elite color theory, and luxury design principles.</p>
+                        <div class="course-footer">
+                            <span class="price">$599.00</span>
+                            <button class="btn-outline course-trigger" data-id="course-foundations" data-title="Foundations of Design" data-price="599" data-image="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&q=80&w=300">Review Syllabus</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card reveal delay-2">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=600" class="course-img" alt="Ultra-luxury residential interior with marble surfaces and designer furniture" loading="lazy">
+                    <div class="course-content">
+                        <h3>Ultra-Luxury Residential</h3>
+                        <p>Learn to engineer and execute sophisticated, multi-million dollar residential interiors that command global prestige.</p>
+                        <div class="course-footer">
+                            <span class="price">$1,299.00</span>
+                            <button class="btn-outline course-trigger" data-id="course-luxury" data-title="Ultra-Luxury Residential" data-price="1299" data-image="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=300">Review Syllabus</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="reveal">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>Mary Blossom</h2>
+                <p>Defining the global standard for ultra-luxury interior architecture and design.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Sitemap</h4>
+                <ul>
+                    <li><a href="index.html">The Firm</a></li>
+                    <li><a href="works.html">Works</a></li>
+                    <li><a href="store.html">Curated Collection</a></li>
+                    <li><a href="academy.html">The Academy</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Private Clients</h4>
+                <ul>
+                    <li><a href="#">Client Portal</a></li>
+                    <li><a href="#">Press &amp; Media</a></li>
+                    <li><a href="#">Privacy Protocol</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>MB Interior Design</h4>
+                <p>21 Kitoyi St, Oluyole, Ibadan 200273, Oyo<br>Ibadan</p>
+                <p style="margin-top: 1.5rem; color: var(--gold);">0816 634 1655<br>concierge@maryblossom.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mary Blossom Architecture. All rights reserved.</p>
+            <p>Excellence Compromises Nothing.</p>
+        </div>
+    </footer>
+
+    <!-- Course Modal -->
+    <div class="modal-overlay" id="courseModal" role="dialog" aria-modal="true" aria-label="Course details">
+        <div class="course-modal">
+            <button class="close-btn" id="closeCourseModal" aria-label="Close dialog">&times;</button>
+            <div class="course-detail-left">
+                <h2 id="modalCourseTitle">Course Title</h2>
+                <div class="syllabus">
+                    <h3>Curriculum Overview</h3>
+                    <ul>
+                        <li><div class="syllabus-num">I</div> Architectural Principles</li>
+                        <li><div class="syllabus-num">II</div> High-Contrast Color Theory</li>
+                        <li><div class="syllabus-num">III</div> Estate Spatial Planning</li>
+                        <li><div class="syllabus-num">IV</div> Rare Material Procurement</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="course-detail-right">
+                <span class="price" id="modalCoursePrice">$0.00</span>
+                <p><span aria-hidden="true">&#10003;</span> Exclusive Lifetime Access</p>
+                <p><span aria-hidden="true">&#10003;</span> Accredited Certification</p>
+                <p><span aria-hidden="true">&#10003;</span> VIP Private Network</p>
+                <button class="btn-add-course" id="addCourseToCart">Enroll Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        // Current course data for modal
+        var currentCourseData = {};
+
+        // Modal Logic
+        var courseModal = document.getElementById('courseModal');
+        document.querySelectorAll('.course-trigger').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                currentCourseData = {
+                    id: this.getAttribute('data-id'),
+                    title: this.getAttribute('data-title'),
+                    price: parseFloat(this.getAttribute('data-price')),
+                    image: this.getAttribute('data-image')
+                };
+                document.getElementById('modalCourseTitle').textContent = currentCourseData.title;
+                document.getElementById('modalCoursePrice').textContent = '$' + currentCourseData.price.toFixed(2);
+                courseModal.classList.add('active');
+                trapFocus(courseModal);
+                document.getElementById('closeCourseModal').focus();
+            });
+        });
+
+        document.getElementById('closeCourseModal').addEventListener('click', function() {
+            courseModal.classList.remove('active');
+        });
+
+        document.getElementById('addCourseToCart').addEventListener('click', function() {
+            CartManager.addItem({
+                id: currentCourseData.id,
+                name: currentCourseData.title,
+                price: currentCourseData.price,
+                image: currentCourseData.image,
+                category: 'Masterclass'
+            });
+            var btn = this;
+            var originalText = btn.textContent;
+            btn.textContent = 'ENROLLED';
+            btn.style.background = 'white';
+            setTimeout(function() { btn.textContent = originalText; btn.style.background = ''; }, 1500);
+        });
+    </script>
+</body>
+</html>

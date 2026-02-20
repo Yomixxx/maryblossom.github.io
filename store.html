@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Collection | Mary Blossom</title>
+    <meta name="description" content="Shop the Mary Blossom curated collection — handcrafted ceramics, luxury linens, and bespoke furniture for discerning interiors.">
+    <meta property="og:title" content="The Collection | Mary Blossom">
+    <meta property="og:description" content="Curated luxury decor, textiles, and furniture from Mary Blossom Interior Design.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maryblossom.netlify.app/store.html">
+    <link rel="canonical" href="https://maryblossom.netlify.app/store.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* Store Layout */
+        .store-section { padding: 12rem 10% 6rem; }
+        .store-header { text-align: center; margin-bottom: 6rem; }
+        .store-header h2 { font-size: 4rem; letter-spacing: -1px; }
+
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem; }
+        .product-card { position: relative; cursor: pointer; }
+        .product-image-container { position: relative; overflow: hidden; background-color: var(--bg-panel); margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.05); }
+        .product-image-container img { width: 100%; height: 450px; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); filter: contrast(1.1) brightness(0.9); display: block; }
+        .product-card:hover .product-image-container img { transform: scale(1.05); filter: contrast(1.1) brightness(1.1); }
+        .badge { position: absolute; top: 1.5rem; left: 1.5rem; background: var(--gold); color: black; padding: 0.3rem 1rem; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; z-index: 2; }
+        .add-to-cart-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(5,5,5,0.8); backdrop-filter: blur(5px); color: var(--gold); border: 1px solid var(--gold); padding: 1rem 2rem; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; opacity: 0; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: 3; }
+        .product-card:hover .add-to-cart-btn { opacity: 1; }
+        .add-to-cart-btn:hover { background: var(--gold); color: black; box-shadow: 0 0 20px var(--gold-glow); }
+        .add-to-cart-btn:focus-visible { opacity: 1; outline: 2px solid var(--gold); outline-offset: 3px; }
+        .product-info h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .product-info p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; font-weight: 200; }
+        .product-price { font-size: 1.3rem; color: var(--gold); font-family: var(--font-serif); }
+
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+        }
+        @media (max-width: 768px) {
+            .store-section { padding: 10rem 5% 4rem; }
+            .store-header h2 { font-size: 3rem; }
+            .product-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .product-image-container img { height: 350px; }
+        }
+        @media (max-width: 480px) {
+            .store-header h2 { font-size: 2.5rem; }
+            .product-image-container img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+    <div class="page-transition" id="pageTransition"></div>
+
+    <nav id="navbar" aria-label="Main navigation">
+        <a href="index.html" class="logo">M.B.</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">The Studio</a></li>
+            <li><a href="works.html">Works</a></li>
+            <li><a href="store.html" aria-current="page">Collection</a></li>
+            <li><a href="academy.html">Academy</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                <div class="cart-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count" id="cartBadge">0</span>
+                </div>
+            </a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <section class="store-section">
+            <div class="store-header reveal">
+                <p class="section-label">The Showroom</p>
+                <h2>Curated Collection</h2>
+            </div>
+            <div class="product-grid">
+                <div class="product-card reveal delay-1">
+                    <div class="product-image-container">
+                        <span class="badge">Decor</span>
+                        <img src="https://images.unsplash.com/photo-1613545325278-f24b0cae1224?auto=format&fit=crop&q=80&w=800" alt="Artisan ceramic vase with organic texture and natural tones" loading="lazy">
+                        <button class="add-to-cart-btn" aria-label="Add Artisan Ceramic Vase to cart" data-id="vase-001" data-name="Artisan Ceramic Vase" data-price="189" data-image="https://images.unsplash.com/photo-1613545325278-f24b0cae1224?auto=format&fit=crop&q=80&w=300" data-category="Decor">Acquire</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Artisan Ceramic Vase</h3>
+                        <p>Handcrafted ceramic vase with organic texture.</p>
+                        <div class="product-price">$189.00</div>
+                    </div>
+                </div>
+                <div class="product-card reveal delay-2">
+                    <div class="product-image-container">
+                        <span class="badge">Textiles</span>
+                        <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&q=80&w=800" alt="Premium Belgian linen cushions in soft neutral tones" loading="lazy">
+                        <button class="add-to-cart-btn" aria-label="Add Luxury Linen Collection to cart" data-id="linen-001" data-name="Luxury Linen Collection" data-price="245" data-image="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&q=80&w=300" data-category="Textiles">Acquire</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Luxury Linen Collection</h3>
+                        <p>Premium Belgian linen cushions in neutral tones.</p>
+                        <div class="product-price">$245.00</div>
+                    </div>
+                </div>
+                <div class="product-card reveal delay-3">
+                    <div class="product-image-container">
+                        <span class="badge">Furniture</span>
+                        <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&q=80&w=800" alt="Italian-inspired Milano accent chair with velvet upholstery" loading="lazy">
+                        <button class="add-to-cart-btn" aria-label="Add Milano Accent Chair to cart" data-id="chair-001" data-name="Milano Accent Chair" data-price="1250" data-image="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&q=80&w=300" data-category="Furniture">Acquire</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Milano Accent Chair</h3>
+                        <p>Italian-inspired accent chair with velvet upholstery.</p>
+                        <div class="product-price">$1,250.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="reveal">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>Mary Blossom</h2>
+                <p>Defining the global standard for ultra-luxury interior architecture and design.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Sitemap</h4>
+                <ul>
+                    <li><a href="index.html">The Firm</a></li>
+                    <li><a href="works.html">Works</a></li>
+                    <li><a href="store.html">Curated Collection</a></li>
+                    <li><a href="academy.html">The Academy</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Private Clients</h4>
+                <ul>
+                    <li><a href="#">Client Portal</a></li>
+                    <li><a href="#">Press &amp; Media</a></li>
+                    <li><a href="#">Privacy Protocol</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>MB Interior Design</h4>
+                <p>21 Kitoyi St, Oluyole, Ibadan 200273, Oyo<br>Ibadan</p>
+                <p style="margin-top: 1.5rem; color: var(--gold);">0816 634 1655<br>concierge@maryblossom.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mary Blossom Architecture. All rights reserved.</p>
+            <p>Excellence Compromises Nothing.</p>
+        </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+        // Add to Cart - real item storage
+        document.querySelectorAll('.add-to-cart-btn').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                var item = {
+                    id: this.getAttribute('data-id'),
+                    name: this.getAttribute('data-name'),
+                    price: parseFloat(this.getAttribute('data-price')),
+                    image: this.getAttribute('data-image'),
+                    category: this.getAttribute('data-category')
+                };
+                CartManager.addItem(item);
+
+                var originalText = this.textContent;
+                this.textContent = 'ACQUIRED';
+                this.style.background = 'var(--gold)';
+                this.style.color = 'black';
+                var self = this;
+                setTimeout(function() {
+                    self.textContent = originalText;
+                    self.style.background = '';
+                    self.style.color = '';
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>

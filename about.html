@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About & Testimonials | Mary Blossom</title>
+    <meta name="description" content="Learn about Mary Blossom Interior Design — 500+ projects completed, 25+ design awards, and testimonials from our prestigious clientele.">
+    <meta property="og:title" content="About & Testimonials | Mary Blossom">
+    <meta property="og:description" content="Discover the story behind Mary Blossom Interior Design and hear from our clients.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maryblossom.netlify.app/about.html">
+    <link rel="canonical" href="https://maryblossom.netlify.app/about.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* Stats Section */
+        .stats-section {
+            background-color: var(--bg-panel);
+            padding: 12rem 10% 5rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+            position: relative;
+        }
+        .stats-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.3;
+        }
+        .stat-box h3 { font-size: 3.5rem; color: var(--gold); margin-bottom: 0.5rem; }
+        .stat-box p { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--text-muted); font-weight: 300; }
+
+        /* Testimonials */
+        .testimonials-section { padding: 8rem 10%; background-color: var(--bg-deep); }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4rem; }
+        .testimonial-card {
+            background: var(--bg-panel);
+            padding: 3rem;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .testimonial-card:hover {
+            border-color: rgba(212, 175, 55, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+        .quote-icon {
+            font-size: 4rem;
+            font-family: var(--font-serif);
+            color: rgba(212, 175, 55, 0.2);
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            line-height: 1;
+        }
+        .stars { color: var(--gold); letter-spacing: 2px; margin-bottom: 1.5rem; font-size: 1.2rem; position: relative; z-index: 2; }
+        .quote-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--text-main);
+            font-style: italic;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+            font-weight: 200;
+        }
+        .client-info { display: flex; align-items: center; gap: 1rem; }
+        .client-img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(212, 175, 55, 0.3); }
+        .client-details h4 { font-size: 1rem; color: white; margin-bottom: 0.2rem; }
+        .client-details p { font-size: 0.85rem; color: var(--text-muted); font-weight: 200; }
+
+        @media (max-width: 1024px) {
+            .stats-section { grid-template-columns: repeat(2, 1fr); padding-top: 10rem; }
+        }
+        @media (max-width: 768px) {
+            .stats-section { grid-template-columns: repeat(2, 1fr); padding: 8rem 5% 3rem; gap: 2rem; }
+            .stat-box h3 { font-size: 2.5rem; }
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .testimonials-section { padding: 6rem 5%; }
+        }
+        @media (max-width: 480px) {
+            .stats-section { grid-template-columns: 1fr; }
+            .stat-box h3 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+    <div class="page-transition" id="pageTransition"></div>
+
+    <nav id="navbar" aria-label="Main navigation">
+        <a href="index.html" class="logo">M.B.</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">The Studio</a></li>
+            <li><a href="works.html">Works</a></li>
+            <li><a href="store.html">Collection</a></li>
+            <li><a href="academy.html">Academy</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                <div class="cart-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count" id="cartBadge">0</span>
+                </div>
+            </a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <section class="stats-section" aria-label="Company statistics">
+            <div class="stat-box reveal delay-1">
+                <h3>98%</h3>
+                <p>Client Satisfaction</p>
+            </div>
+            <div class="stat-box reveal delay-2">
+                <h3>500+</h3>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat-box reveal delay-1">
+                <h3>85%</h3>
+                <p>Referral Rate</p>
+            </div>
+            <div class="stat-box reveal delay-2">
+                <h3>25+</h3>
+                <p>Design Awards</p>
+            </div>
+        </section>
+
+        <section class="testimonials-section">
+            <div class="section-header reveal">
+                <p class="section-label">Testimonials</p>
+                <h2>Stories of Transformation</h2>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal delay-1">
+                    <div class="quote-icon" aria-hidden="true">"</div>
+                    <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <blockquote class="quote-text">"Mary Blossom transformed our home beyond imagination. Her attention to detail and understanding of our lifestyle created spaces that feel both luxurious and livable."</blockquote>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150" alt="Victoria Sterling" class="client-img" loading="lazy">
+                        <div class="client-details">
+                            <h4>Victoria Sterling</h4>
+                            <p>Homeowner, Beverly Hills</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal delay-2">
+                    <div class="quote-icon" aria-hidden="true">"</div>
+                    <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <blockquote class="quote-text">"Working with the Mary Blossom team on our boutique hotel was exceptional. They delivered elegance while maintaining functionality for our guests."</blockquote>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=150" alt="James Hartwell" class="client-img" loading="lazy">
+                        <div class="client-details">
+                            <h4>James Hartwell</h4>
+                            <p>CEO, Hartwell Properties</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="reveal">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>Mary Blossom</h2>
+                <p>Defining the global standard for ultra-luxury interior architecture and design.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Sitemap</h4>
+                <ul>
+                    <li><a href="index.html">The Firm</a></li>
+                    <li><a href="works.html">Works</a></li>
+                    <li><a href="store.html">Curated Collection</a></li>
+                    <li><a href="academy.html">The Academy</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Private Clients</h4>
+                <ul>
+                    <li><a href="#">Client Portal</a></li>
+                    <li><a href="#">Press &amp; Media</a></li>
+                    <li><a href="#">Privacy Protocol</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>MB Interior Design</h4>
+                <p>21 Kitoyi St, Oluyole, Ibadan 200273, Oyo<br>Ibadan</p>
+                <p style="margin-top: 1.5rem; color: var(--gold);">0816 634 1655<br>concierge@maryblossom.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mary Blossom Architecture. All rights reserved.</p>
+            <p>Excellence Compromises Nothing.</p>
+        </div>
+    </footer>
+
+    <script src="shared.js"></script>
+</body>
+</html>
