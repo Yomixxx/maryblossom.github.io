@@ -9,10 +9,17 @@
     <meta property="og:description" content="Elevating spaces into cinematic masterpieces. Bespoke interior architecture for the world's most discerning clientele.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://maryblossom.netlify.app/">
+    <meta property="og:image" content="https://maryblossom.netlify.app/10.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mary Blossom | Ultra-Luxury Interior Design">
+    <meta name="twitter:description" content="Elevating spaces into cinematic masterpieces. Bespoke interior architecture for the world's most discerning clientele.">
+    <meta name="twitter:image" content="https://maryblossom.netlify.app/10.jpeg">
     <link rel="canonical" href="https://maryblossom.netlify.app/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23D4AF37' text-anchor='middle'%3EMB%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&q=80&w=2000">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -73,6 +80,11 @@
         .service-card p { font-size: 0.95rem; color: var(--text-muted); font-weight: 200; line-height: 1.8; }
         .center-btn { text-align: center; margin-top: 5rem; }
 
+        /* Featured Commissions (homepage teaser) */
+        .works-teaser { background: var(--bg-deep); }
+        .works-teaser-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 4rem; }
+        .works-teaser-grid .project-image { height: 420px; }
+
         /* Consultation Modal */
         .consultation-modal { background: var(--bg-panel); border: 1px solid rgba(212,175,55,0.3); width: 90%; max-width: 650px; padding: 4rem; position: relative; transform: scale(0.95); transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 30px 60px rgba(0,0,0,1); }
         .modal-overlay.active .consultation-modal { transform: scale(1); }
@@ -87,6 +99,7 @@
             .founder-container { grid-template-columns: 1fr; gap: 4rem; }
             .founder-image img { height: 600px; }
             .services-grid { grid-template-columns: 1fr; }
+            .works-teaser-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
             .hero { padding: 0 5%; }
@@ -179,6 +192,45 @@
                 <button id="openConsultation" class="btn-secondary">Request a Consultation</button>
             </div>
         </section>
+
+        <section id="commissions" class="works-teaser">
+            <div class="section-header reveal">
+                <p class="section-label">The Archives</p>
+                <h2>Featured Commissions</h2>
+            </div>
+            <div class="works-teaser-grid">
+                <a href="works.html" class="project-card reveal delay-1">
+                    <img src="7.jpeg" class="project-image" alt="The Sterling Estate — elegant living room with warm wooden tones and luxury furnishings in Ibadan" loading="lazy">
+                    <div class="project-overlay">
+                        <div class="project-info">
+                            <p class="project-location">Ibadan, Nigeria</p>
+                            <h3 class="project-title">The Sterling Estate</h3>
+                        </div>
+                    </div>
+                </a>
+                <a href="works.html" class="project-card reveal delay-2">
+                    <img src="10.jpeg" class="project-image" alt="The Sweet — luxurious lounge space with gold accents and ambient lighting in Ibadan" loading="lazy">
+                    <div class="project-overlay">
+                        <div class="project-info">
+                            <p class="project-location">Ibadan, Nigeria</p>
+                            <h3 class="project-title">The Sweet</h3>
+                        </div>
+                    </div>
+                </a>
+                <a href="works.html" class="project-card reveal delay-3">
+                    <img src="5.jpeg" class="project-image" alt="Knightsbridge Townhouse — modern kitchen with sleek cabinetry and marble countertops in Ibadan" loading="lazy">
+                    <div class="project-overlay">
+                        <div class="project-info">
+                            <p class="project-location">Ibadan, Nigeria</p>
+                            <h3 class="project-title">Knightsbridge Townhouse</h3>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="center-btn reveal delay-3">
+                <a href="works.html" class="btn-primary">View the Full Archive</a>
+            </div>
+        </section>
     </main>
 
     <footer class="reveal">
@@ -224,8 +276,11 @@
             <div class="section-label" style="justify-content: center; margin-left: 0;">Private Inquiry</div>
             <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 2.5rem;">Request a Consultation</h2>
 
-            <form name="consultation" method="POST" data-netlify="true" id="consultationForm">
+            <form name="consultation" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" id="consultationForm">
                 <input type="hidden" name="form-name" value="consultation">
+                <p class="visually-hidden">
+                    <label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                </p>
                 <div class="form-group">
                     <label for="full-name">Full Legal Name</label>
                     <input type="text" id="full-name" name="full-name" required placeholder="e.g. Mary Blossom" autocomplete="name">
@@ -257,13 +312,24 @@
     <script>
         // Consultation Modal
         var consultModal = document.getElementById('consultationModal');
-        document.getElementById('openConsultation').addEventListener('click', function() {
+        var openConsultBtn = document.getElementById('openConsultation');
+
+        function closeConsultModal() {
+            consultModal.classList.remove('active');
+            openConsultBtn.focus();
+        }
+
+        openConsultBtn.addEventListener('click', function() {
             consultModal.classList.add('active');
             trapFocus(consultModal);
             document.querySelector('.close-btn').focus();
         });
-        document.getElementById('closeConsultation').addEventListener('click', function() {
-            consultModal.classList.remove('active');
+        document.getElementById('closeConsultation').addEventListener('click', closeConsultModal);
+        consultModal.addEventListener('click', function(e) {
+            if (e.target === consultModal) { closeConsultModal(); }
+        });
+        consultModal.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') { closeConsultModal(); }
         });
 
         // Netlify Form submission with JS
